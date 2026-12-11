@@ -2134,7 +2134,7 @@ char getActiveWindowName( char *inBuffer, int inBufferSize ) {
     FILE *commandOutput = popen(
         "xprop -id $(xprop -root -f _NET_ACTIVE_WINDOW "
         "0x \" \\$0\\n\" _NET_ACTIVE_WINDOW | "
-        "awk '{print $2}') WM_NAME | "
+        "awk '{print $2}') _NET_WM_NAME | "
         "awk -F'=' '{print $2}' | sed 's/\"//g'", "r" );
     
     if( commandOutput != NULL ) {

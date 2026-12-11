@@ -2134,8 +2134,8 @@ char getActiveWindowName( char *inBuffer, int inBufferSize ) {
     FILE *commandOutput = popen(
         "xprop -id $(xprop -root -f _NET_ACTIVE_WINDOW "
         "0x \" \\$0\\n\" _NET_ACTIVE_WINDOW | "
-        "awk '{print $2}') _NET_WM_NAME | "
-        "awk -F'=' '{print $2}' | sed 's/\"//g'", "r" );
+        "awk '{print $2}') WM_NAME _NET_WM_NAME WM_CLASS | "
+        "tr '\\n' ' '", "r" );
     
     if( commandOutput != NULL ) {
 
@@ -2631,8 +2631,11 @@ void generateTestSettingsFile( const char *inOutputFileName );
 
 
 /* some windows have long names, like firefox windo name for a long google
-   search string */
-char windowNameBuffer[1024];
+   search string
+   We're also querying a bunch of properties to find the window name
+   (WM_NAME, _NET_WM_NAME, etc.) and NOT stripping out formatting and
+   other junk that xprop includes, so it can be pretty long. */
+char windowNameBuffer[2024];
 
 
 
